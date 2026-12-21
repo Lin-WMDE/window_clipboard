@@ -131,6 +131,19 @@ impl<C: ClipboardProvider> PlatformClipboard<C> {
         self.raw.read_raw(allowed)
     }
 
+    /// The mime types the clipboard offers, without reading any data. `None` where the
+    /// platform cannot tell them apart from reading.
+    pub fn read_mime_types(&self) -> Option<Result<Vec<String>, Box<dyn Error>>> {
+        self.raw.read_mime_types()
+    }
+
+    /// The mime types the primary clipboard offers, without reading any data.
+    pub fn read_primary_mime_types(
+        &self,
+    ) -> Option<Result<Vec<String>, Box<dyn Error>>> {
+        self.raw.read_primary_mime_types()
+    }
+
     pub fn write_primary_data<T: Send + Sync + 'static>(
         &mut self,
         contents: ClipboardStoreData<T>,
@@ -193,6 +206,16 @@ pub trait ClipboardProvider {
         &self,
         _allowed: Vec<String>,
     ) -> Option<Result<(Vec<u8>, String), Box<dyn Error>>> {
+        None
+    }
+
+    fn read_mime_types(&self) -> Option<Result<Vec<String>, Box<dyn Error>>> {
+        None
+    }
+
+    fn read_primary_mime_types(
+        &self,
+    ) -> Option<Result<Vec<String>, Box<dyn Error>>> {
         None
     }
 

@@ -169,6 +169,16 @@ impl Clipboard {
         Ok(self.context.lock().unwrap().load_primary()?)
     }
 
+    /// The mime types the clipboard offers, without reading any data.
+    pub fn read_mime_types(&self) -> Result<Vec<String>, Box<dyn Error>> {
+        Ok(self.context.lock().unwrap().mime_types()?)
+    }
+
+    /// The mime types the primary clipboard offers, without reading any data.
+    pub fn read_primary_mime_types(&self) -> Result<Vec<String>, Box<dyn Error>> {
+        Ok(self.context.lock().unwrap().primary_mime_types()?)
+    }
+
     pub fn read_primary_raw(
         &self,
         allowed: Vec<String>,

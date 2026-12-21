@@ -113,6 +113,22 @@ impl ClipboardProvider for Clipboard {
         }
     }
 
+    fn read_mime_types(&self) -> Option<Result<Vec<String>, Box<dyn Error>>> {
+        match self {
+            Clipboard::Wayland(c) => Some(c.read_mime_types()),
+            Clipboard::X11(_) => None,
+        }
+    }
+
+    fn read_primary_mime_types(
+        &self,
+    ) -> Option<Result<Vec<String>, Box<dyn Error>>> {
+        match self {
+            Clipboard::Wayland(c) => Some(c.read_primary_mime_types()),
+            Clipboard::X11(_) => None,
+        }
+    }
+
     fn write_primary_data<T: Send + Sync + 'static>(
         &mut self,
         contents: ClipboardStoreData<T>,
